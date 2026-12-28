@@ -38,7 +38,7 @@ try {
     cwd: packageRoot, env
   });
   assert.equal(packed.status, 0);
-  const archive = join(artifacts, "repository-release-auditor-0.1.0.tgz");
+  const archive = join(artifacts, "repository-release-auditor-0.1.1.tgz");
   const archiveBytes = await readFile(archive);
   const sha256 = createHash("sha256").update(archiveBytes).digest("hex");
   const [packInfo] = JSON.parse(packed.stdout);
@@ -99,7 +99,7 @@ try {
   assert.ok(metadata !== null && typeof metadata === "object" && !Array.isArray(metadata));
   assert.deepEqual(metadata, JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8")));
   assert.equal(metadata.name, "repository-release-auditor");
-  assert.equal(metadata.version, "0.1.0");
+  assert.equal(metadata.version, "0.1.1");
   assert.equal(Object.hasOwn(metadata, "private"), false);
   assert.equal(metadata.license, "MIT");
   assert.equal(metadata.author, "Harsh Prajapati");

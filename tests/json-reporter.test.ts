@@ -5,7 +5,7 @@ import type { Finding } from "../src/core/types.js";
 import { formatJsonReport } from "../src/reporters/json.js";
 
 const repository = { root: "/repository", branch: "main", head: null };
-const metadata = { version: "0.1.0" };
+const metadata = { version: "0.1.1" };
 
 function finding(severity: Finding["severity"], ruleId = "test-rule"): Finding {
   return { ruleId, category: "repository", severity, title: "Test", message: "Test finding" };
@@ -14,7 +14,7 @@ function finding(severity: Finding["severity"], ruleId = "test-rule"): Finding {
 test("JSON reporter emits the exact versioned clean-report shape", () => {
   assert.deepEqual(JSON.parse(formatJsonReport(repository, [], metadata)), {
     schemaVersion: 1,
-    tool: { name: "repository-release-auditor", version: "0.1.0" },
+    tool: { name: "repository-release-auditor", version: "0.1.1" },
     repository: { root: "/repository", branch: "main", head: null },
     summary: { findingCount: 0, bySeverity: { info: 0, warning: 0, error: 0 } },
     findings: []
