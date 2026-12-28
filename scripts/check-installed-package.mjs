@@ -69,7 +69,7 @@ async function verifyInstallation({ archive, directory, env, npmCli }) {
     "installed package containment");
   const packageJson = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
   requireCheck(packageJson !== null && typeof packageJson === "object" && !Array.isArray(packageJson) &&
-    packageJson.name === packageName && packageJson.version === "0.1.0" &&
+    packageJson.name === packageName && packageJson.version === "0.1.1" &&
     Object.hasOwn(packageJson, "private") === false && packageJson.license === "MIT" &&
     packageJson.author === "Harsh Prajapati" && packageJson.engines?.node === ">=24 <25" &&
     packageJson.bin?.[packageName] === "dist/src/cli.js" &&
@@ -142,7 +142,7 @@ async function verifyInstallation({ archive, directory, env, npmCli }) {
     help.stdout.includes("--format <text|json>"), "installed help");
   checks.push("installed help");
   const version = cli(["--version"], nonGit);
-  requireCheck(version.status === 0 && version.stderr === "" && version.stdout === "0.1.0\n",
+  requireCheck(version.status === 0 && version.stderr === "" && version.stdout === "0.1.1\n",
     "installed version");
   checks.push("installed version");
 
@@ -160,7 +160,7 @@ async function verifyInstallation({ archive, directory, env, npmCli }) {
   const cleanJson = cli(["--format", "json"]);
   requireCheck(cleanJson.status === 0 && cleanJson.stderr === "", "installed clean JSON scan");
   const cleanReport = JSON.parse(cleanJson.stdout);
-  requireCheck(cleanReport.schemaVersion === 1 && cleanReport.tool?.version === "0.1.0" &&
+  requireCheck(cleanReport.schemaVersion === 1 && cleanReport.tool?.version === "0.1.1" &&
     cleanReport.repository?.root === (await realpath(repository)).replaceAll("\\", "/") &&
     cleanReport.repository?.branch === "main" && /^[a-f0-9]{40,64}$/.test(cleanReport.repository?.head) &&
     cleanReport.summary?.findingCount === 0 && cleanReport.findings?.length === 0,

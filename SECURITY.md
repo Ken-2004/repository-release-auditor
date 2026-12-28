@@ -1,6 +1,6 @@
 # Security and privacy
 
-Repository Release Auditor 0.1.0 is published on npm and remains under active
+Repository Release Auditor is published on npm and remains under active
 development. The source and package are open source under MIT. This document
 does not establish support for historical releases or certify a repository as
 secure or safe to publish.

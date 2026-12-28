@@ -576,7 +576,7 @@ test("CLI JSON reports clean unborn, committed, and detached snapshots with stab
   assert.equal(unborn.stderr, "");
   assert.deepEqual(JSON.parse(unborn.stdout), {
     schemaVersion: 1,
-    tool: { name: "repository-release-auditor", version: "0.1.0" },
+    tool: { name: "repository-release-auditor", version: "0.1.1" },
     repository: { root, branch: "main", head: null },
     summary: { findingCount: 0, bySeverity: { info: 0, warning: 0, error: 0 } },
     findings: []

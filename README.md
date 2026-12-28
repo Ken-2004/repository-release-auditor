@@ -2,10 +2,10 @@
 
 Repository Release Auditor is a local command-line tool for evidence-based Git repository release-hygiene checks.
 
-Version 0.1.0 is published on
-[npm](https://www.npmjs.com/package/repository-release-auditor).
-The source repository and package are open source under MIT. This is an initial
-release under active development; the documented limitations still apply.
+[Repository Release Auditor on npm](https://www.npmjs.com/package/repository-release-auditor)
+is open source under the MIT license. Version 0.1.1 updates the installation
+and release documentation bundled with the CLI. The six checks and exit codes
+are unchanged from 0.1.0.
 
 ## Goal
 
@@ -32,7 +32,7 @@ installation on `PATH`.
 Install the published version with installation lifecycle scripts disabled:
 
 ```bash
-npm install --global --ignore-scripts repository-release-auditor@0.1.0
+npm install --global --ignore-scripts repository-release-auditor@0.1.1
 ```
 
 Check the installed command:
@@ -91,7 +91,7 @@ For example, an empty, clean repository could produce:
   "schemaVersion": 1,
   "tool": {
     "name": "repository-release-auditor",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "repository": {
     "root": "/repository",
@@ -294,7 +294,7 @@ npm pack --pack-destination ../package-output
 From the separate test directory (adjust the tarball path as needed):
 
 ```text
-npm install --prefix . --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false --omit=dev ../package-output/repository-release-auditor-0.1.0.tgz
+npm install --prefix . --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false --omit=dev ../package-output/repository-release-auditor-0.1.1.tgz
 npm exec --offline -- repository-release-auditor --help
 npm exec --offline -- repository-release-auditor --version
 npm exec --offline -- repository-release-auditor --format json ../repository-to-scan

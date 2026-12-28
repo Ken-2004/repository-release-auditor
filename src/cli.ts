@@ -17,7 +17,7 @@ import { suspiciousBuildOutputRule } from "./rules/suspicious-build-output.js";
 import { largeTrackedFileRule } from "./rules/large-tracked-file.js";
 import { createForbiddenPatternRule } from "./rules/forbidden-pattern.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 function printHelp(): void {
   console.log(`
